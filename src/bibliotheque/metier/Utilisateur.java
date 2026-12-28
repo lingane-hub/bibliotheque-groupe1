@@ -6,7 +6,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 
-/** Compte d'accès à l'application. */
 public abstract class Utilisateur implements Serializable {
     private static final long serialVersionUID = 1L;
     private final String login;

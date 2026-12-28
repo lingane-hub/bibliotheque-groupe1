@@ -2,7 +2,6 @@ package bibliotheque.metier;
 
 import java.io.Serializable;
 
-/** Paramètres modifiables par le responsable. */
 public class Parametres implements Serializable {
     private static final long serialVersionUID = 1L;
     private int dureeEtudiant = 14;

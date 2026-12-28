@@ -4,7 +4,6 @@ import bibliotheque.metier.*;
 import java.time.LocalDate;
 import javax.swing.*;
 
-/** Emprunts en cours, en retard ou historique d'un adhérent. */
 class PanneauEmprunts extends PanneauListe<Emprunt> {
     private final JComboBox<String> vue = new JComboBox<>(new String[]{"En cours", "En retard", "Historique d'un adhérent"});
     private final JComboBox<Adherent> adherent = new JComboBox<>();

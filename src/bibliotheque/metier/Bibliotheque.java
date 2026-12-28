@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Façade métier : regroupe les données et fait respecter les règles de gestion. */
 public class Bibliotheque implements Serializable {
     private static final long serialVersionUID = 1L;
     private final List<Utilisateur> utilisateurs = new ArrayList<>();
@@ -35,7 +34,7 @@ public class Bibliotheque implements Serializable {
         return c;
     }
 
-    // ---------- Ouvrages ----------
+
     public void ajouterOuvrage(String code, String titre, String auteur, String categorie) {
         String cle = obligatoire(code, "Code").toUpperCase();
         if (ouvrages.containsKey(cle)) throw new RegleException("Le code " + cle + " existe déjà.");
@@ -55,7 +54,7 @@ public class Bibliotheque implements Serializable {
         ouvrages.remove(o.getCode());
     }
 
-    // ---------- Adhérents ----------
+
     public void inscrire(Adherent a) {
         obligatoire(a.getMatricule(), "Matricule");
         verifierIdentite(a.getNom(), a.getPrenom(), a.getTelephone(), a.getRattachement());
@@ -80,7 +79,7 @@ public class Bibliotheque implements Serializable {
         }
     }
 
-    // ---------- Emprunts ----------
+
     public Emprunt emprunter(Adherent a, Ouvrage o, LocalDate date) {
         verifierDate(date);
         if (a.isSuspendu()) throw new RegleException("Cet adhérent est suspendu.");
@@ -103,7 +102,6 @@ public class Bibliotheque implements Serializable {
         return e;
     }
 
-    /** @return la pénalité créée, ou null si le retour est dans les délais. */
     public Penalite retourner(Emprunt e, LocalDate date) {
         verifierDate(date);
         if (!e.isEnCours()) throw new RegleException("Cet emprunt est déjà clôturé.");
@@ -142,7 +140,6 @@ public class Bibliotheque implements Serializable {
         return emprunts.stream().filter(e -> e.getAdherent() == a).collect(Collectors.toList());
     }
 
-    /** Ouvrages classés par nombre d'emprunts décroissant. */
     public List<Map.Entry<Ouvrage, Long>> ouvragesLesPlusEmpruntes(int limite) {
         return emprunts.stream()
                 .collect(Collectors.groupingBy(Emprunt::getOuvrage, LinkedHashMap::new, Collectors.counting()))

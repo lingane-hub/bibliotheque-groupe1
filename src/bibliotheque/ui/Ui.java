@@ -8,7 +8,6 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import javax.swing.*;
 
-/** Utilitaires d'interface : formulaires, messages, dates. */
 final class Ui {
     static final DateTimeFormatter DATE =
             DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
@@ -40,7 +39,6 @@ final class Ui {
         return p;
     }
 
-    /** Affiche le formulaire jusqu'à validation correcte ou annulation. */
     static boolean formulaire(Component parent, String titre, JPanel champs, Runnable action) {
         while (JOptionPane.showConfirmDialog(parent, champs, titre,
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {

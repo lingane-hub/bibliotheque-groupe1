@@ -10,7 +10,6 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
-/** Écran générique : recherche, tableau triable et boutons d'action. */
 abstract class PanneauListe<T> extends JPanel {
     protected final FenetrePrincipale fenetre;
     private final List<T> elements = new ArrayList<>();

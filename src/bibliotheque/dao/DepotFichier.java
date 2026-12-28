@@ -4,7 +4,6 @@ import bibliotheque.metier.Bibliotheque;
 import java.io.*;
 import java.nio.file.*;
 
-/** Persistance par sérialisation Java dans un fichier. */
 public class DepotFichier implements DepotDonnees {
     private final Path fichier;
 
@@ -28,7 +27,7 @@ public class DepotFichier implements DepotDonnees {
     public void sauvegarder(Bibliotheque bibliotheque) throws IOException {
         Path dossier = fichier.toAbsolutePath().getParent();
         Files.createDirectories(dossier);
-        // Écriture dans un fichier temporaire puis remplacement : évite un fichier tronqué.
+
         Path temp = dossier.resolve(fichier.getFileName() + ".tmp");
         try (ObjectOutputStream out = new ObjectOutputStream(Files.newOutputStream(temp))) {
             out.writeObject(bibliotheque);

@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
-/** Fenêtre principale : menu et onglets selon le rôle connecté. */
 class FenetrePrincipale extends JFrame {
     final Bibliotheque bib;
     private final DepotDonnees depot;
@@ -68,7 +67,6 @@ class FenetrePrincipale extends JFrame {
 
     private void rafraichirTout() { rafraichissements.forEach(Runnable::run); }
 
-    /** Exécute une action métier, sauvegarde puis actualise l'affichage. */
     void executer(Runnable action) {
         try {
             action.run();

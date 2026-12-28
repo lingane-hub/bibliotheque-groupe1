@@ -2,7 +2,6 @@ package bibliotheque.metier;
 
 import java.io.Serializable;
 
-/** Classe mère abstraite des adhérents. */
 public abstract class Adherent implements Serializable {
     private static final long serialVersionUID = 1L;
     private final String matricule;
@@ -25,7 +24,6 @@ public abstract class Adherent implements Serializable {
     public abstract int getMaxEmprunts();
     public abstract int getDureePret(Parametres parametres);
     public abstract String getType();
-    /** Filière (étudiant) ou département (enseignant). */
     public abstract String getRattachement();
     public abstract void setRattachement(String rattachement);
 

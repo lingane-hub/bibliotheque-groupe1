@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Données de test créées au premier lancement. */
 final class DonneesDemo {
     private DonneesDemo() { }
 
@@ -32,7 +31,7 @@ final class DonneesDemo {
         b.retourner(b.emprunter(a.get(2), o.get(0), j.minusDays(60)), j.minusDays(40));
         b.emprunter(a.get(0), o.get(4), j.minusDays(5));
         b.retourner(b.emprunter(a.get(0), o.get(0), j.minusDays(35)), j.minusDays(15));
-        b.emprunter(a.get(1), o.get(2), j.minusDays(20));   // en retard
+        b.emprunter(a.get(1), o.get(2), j.minusDays(20));
         b.emprunter(a.get(2), o.get(1), j.minusDays(3));
         return b;
     }

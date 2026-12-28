@@ -22,7 +22,6 @@ public class Emprunt implements Serializable {
         this.dateRetourPrevue = date.plusDays(duree);
     }
 
-    /** Clôture l'emprunt et crée la pénalité en cas de retard. */
     Penalite cloturer(LocalDate date, int tarifParJour) {
         if (date.isBefore(dateEmprunt)) {
             throw new RegleException("La date de retour précède la date d'emprunt.");
