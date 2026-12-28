@@ -1,0 +1,117 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+class Bibliotheque {
+ - prochainNumero : int
+ + authentifier(login : String, mdp : String) : Utilisateur
+ + ajouterOuvrage(code : String, titre : String, auteur : String, categorie : String) : void
+ + modifierOuvrage(o : Ouvrage, titre : String, auteur : String, categorie : String) : void
+ + supprimerOuvrage(o : Ouvrage) : void
+ + inscrire(a : Adherent) : void
+ + modifierAdherent(a : Adherent, nom : String, prenom : String, tel : String, ratt : String) : void
+ + emprunter(a : Adherent, o : Ouvrage, date : LocalDate) : Emprunt
+ + retourner(e : Emprunt, date : LocalDate) : Penalite
+ + penalitesImpayees(a : Adherent) : long
+ + payerPenalites(a : Adherent) : void
+ + empruntsEnCours() : List<Emprunt>
+ + empruntsEnRetard() : List<Emprunt>
+ + historique(a : Adherent) : List<Emprunt>
+ + ouvragesLesPlusEmpruntes(limite : int) : List
+ + nombreEnCours(a : Adherent) : long
+ + categorie(nom : String) : Categorie
+ + ajouterUtilisateur(u : Utilisateur) : void
+}
+abstract class Utilisateur {
+ - login : String
+ - nom : String
+ - empreinte : String
+ + verifierMotDePasse(mdp : String) : boolean
+ + {abstract} getRole() : String
+}
+class Bibliothecaire {
+ + getRole() : String
+}
+class Responsable {
+ + getRole() : String
+}
+class Parametres {
+ - dureeEtudiant : int
+ - dureeEnseignant : int
+ - penaliteParJour : int
+ + modifier(dEtu : int, dEns : int, penalite : int) : void
+}
+class Categorie {
+ - nom : String
+ + getNom() : String
+}
+class Ouvrage {
+ - code : String
+ - titre : String
+ - auteur : String
+ - disponible : boolean
+ + modifier(titre : String, auteur : String, c : Categorie) : void
+ + isDisponible() : boolean
+}
+abstract class Adherent {
+ - matricule : String
+ - nom : String
+ - prenom : String
+ - telephone : String
+ - suspendu : boolean
+ + modifier(nom : String, prenom : String, tel : String) : void
+ + setSuspendu(s : boolean) : void
+ + {abstract} getMaxEmprunts() : int
+ + {abstract} getDureePret(p : Parametres) : int
+ + {abstract} getType() : String
+ + {abstract} getRattachement() : String
+ + {abstract} setRattachement(r : String) : void
+}
+class Etudiant {
+ - filiere : String
+ + getMaxEmprunts() : int
+ + getDureePret(p : Parametres) : int
+ + getType() : String
+ + getRattachement() : String
+ + setRattachement(r : String) : void
+}
+class Enseignant {
+ - departement : String
+ + getMaxEmprunts() : int
+ + getDureePret(p : Parametres) : int
+ + getType() : String
+ + getRattachement() : String
+ + setRattachement(r : String) : void
+}
+class Emprunt {
+ - numero : int
+ - dateEmprunt : LocalDate
+ - dateRetourPrevue : LocalDate
+ - dateRetourEffective : LocalDate
+ ~ cloturer(date : LocalDate, tarif : int) : Penalite
+ + joursRetard(reference : LocalDate) : long
+ + isEnCours() : boolean
+ + isEnRetard(jour : LocalDate) : boolean
+}
+class Penalite {
+ - joursRetard : long
+ - montant : long
+ - payee : boolean
+ + payer() : void
+}
+Utilisateur <|-- Bibliothecaire
+Utilisateur <|-- Responsable
+Adherent <|-- Etudiant
+Adherent <|-- Enseignant
+Bibliotheque "1" *-- "0..*" Utilisateur
+Bibliotheque "1" *-- "1" Parametres
+Bibliotheque "1" *-- "0..*" Categorie
+Bibliotheque "1" *-- "0..*" Ouvrage
+Bibliotheque "1" *-- "0..*" Adherent
+Bibliotheque "1" *-- "0..*" Emprunt
+Ouvrage "0..*" --> "1" Categorie : appartient à
+Emprunt "0..*" --> "1" Adherent : concerne
+Emprunt "0..*" --> "1" Ouvrage : porte sur
+Emprunt "1" *-- "0..1" Penalite : génère
+@enduml

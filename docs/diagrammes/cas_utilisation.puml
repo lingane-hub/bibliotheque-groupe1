@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam dpi 160
+skinparam shadowing false
+skinparam packageStyle rectangle
+actor "Utilisateur" as U
+actor "Bibliothécaire" as B
+actor "Responsable de\nbibliothèque" as R
+U <|-- B
+U <|-- R
+rectangle "Système de gestion de la bibliothèque" {
+  usecase "S'authentifier" as AUTH
+  usecase "Gérer le catalogue\ndes ouvrages" as CAT
+  usecase "Rechercher un ouvrage" as RECH
+  usecase "Gérer les adhérents" as ADH
+  usecase "Encaisser les pénalités" as PAY
+  usecase "Enregistrer un emprunt" as EMP
+  usecase "Vérifier les conditions\nd'emprunt" as VER
+  usecase "Enregistrer un retour" as RET
+  usecase "Calculer la pénalité" as PEN
+  usecase "Consulter les emprunts\nen cours / en retard" as LST
+  usecase "Consulter l'historique\nd'un adhérent" as HIS
+  usecase "Gérer les paramètres" as PAR
+  usecase "Consulter les statistiques" as STA
+}
+U -- AUTH
+B -- CAT
+B -- ADH
+B -- EMP
+B -- RET
+B -- LST
+B -- HIS
+B -- PAY
+R -- PAR
+R -- STA
+RECH ..> CAT : <<extend>>
+EMP ..> VER : <<include>>
+PEN ..> RET : <<extend>>\n[retard]
+@enduml
